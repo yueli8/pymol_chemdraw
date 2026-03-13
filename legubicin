@@ -1,0 +1,40 @@
+# 1. 基础显示设置
+hide everything
+show sticks,
+show spheres,
+
+# 2. 视觉质感优化（小分子专用）
+set sphere_scale, 0.28
+set stick_radius, 0.18
+set stick_quality, 10
+set sphere_quality, 4
+set antialias, 2
+set ray_shadows, 0
+
+# 3. 全版本兼容配色（不会报 Unknown color）
+color gray, elem C    # 碳：浅灰
+color red, elem O # 氧：红色
+color blue, elem N # 氮：蓝色
+color white, elem H # 氢：白色（可选隐藏）
+color yellow, elem S # 硫：黄色（如果有） 
+color orange, elem P # 磷：橙色（如果有）
+
+# 4. 美化背景与视角
+bg white
+set orthoscopic, on
+zoom zoom legubicin, 4.0  # 自动框住小分子，留一点边距
+
+# 5. 渲染出图
+ray 1600, 1200 #背景透明
+png "legubixin_stick.png"
+
+#可选进阶美化（让图更高级）
+set stick_transparency, 0.15 # 键轻微透明 
+set sphere_transparency, 0.1 # 原子轻微透明
+set ray_trace_mode, 1 # 软阴影模式
+
+#如果想隐藏氢原子（更干净）
+show spheres, ligand_name and not elem H
+
+
+cd ~/Desktop
